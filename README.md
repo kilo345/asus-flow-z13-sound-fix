@@ -70,3 +70,21 @@ The initial troubleshooting backup remains in the original Codex task's `work/au
 ## Background
 
 [Community firmware investigation](https://gist.github.com/sankao/5200b85af887b6b0fd45260d18c0241f). This laptop already had the firmware loading successfully; its improvement came from the settings above.
+
+## Optional gentle bass
+
+After confirming the flat fix sounded good, the owner requested a small bass lift. This optional preset uses **+1.5 dB at 180 Hz, Q 0.7, with a -2 dB preamp** to leave headroom. It avoids the previous multi-band boosts. It may sound slightly quieter overall; bass is lifted relative to the rest of the spectrum.
+
+```sh
+./gentle-bass.py                   # preview
+./gentle-bass.py --apply           # enable, briefly restart audio
+./gentle-bass.py --disable --apply # return to the clean flat sound
+```
+
+Requires `busctl` and the active desktop session bus. Previous copies of the optional preset are backed up under the PipeWire configuration directory. The original disabled equalizer is not reused.
+
+The smart filter targets the internal analog output; USB, HDMI and Bluetooth outputs are not targeted. The internal headphone jack shares that analog output, so disable this optional preset for unprocessed wired-headphone playback. Normal hardware speaker volume control remains enabled.
+
+Verified that Vivaldi audio passes through the filter to the internal output; final preference and distortion testing require listening. This optional preset is separate from the already user-confirmed base fix.
+
+Implementation references: [PipeWire parametric equalizer](https://docs.pipewire.org/page_module_parametric_equalizer.html) and [WirePlumber smart filters](https://pipewire.pages.freedesktop.org/wireplumber/policies/smart_filters.html).
