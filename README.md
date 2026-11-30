@@ -1,6 +1,10 @@
 # Asus Flow z13 sound fix
 
-Reproduce the settings that fixed quiet speakers and distortion on a **2025 ASUS ROG Flow Z13 GZ302EA, Ryzen AI Max+ 395**, running Omarchy. The owner confirmed good sound on September 23, 2026.
+Reproduce the settings that fixed quiet speakers and distortion on a **2025 ASUS ROG Flow Z13 GZ302EA, Ryzen AI Max+ 395**, running Omarchy. I confirmed good sound on September 23, 2026.
+
+## Why
+
+After installing Linux, the speakers on my Flow Z13 were very quiet, and turning them up made them distort. Other people with this laptop pointed at missing firmware and kernel patches, but my firmware was already loading fine. I tracked it down to audio settings instead, then wrote a script so I could re-apply the fix safely after updates, with a backup and a way to undo it.
 
 ## What worked
 
@@ -65,7 +69,7 @@ systemctl --user restart pipewire.service
 systemctl --user start wireplumber.service
 ```
 
-The initial troubleshooting backup remains in the original Codex task's `work/audio-backup` folder. Personal audio state is deliberately not committed here.
+Personal audio state is deliberately not committed here.
 
 ## Background
 
@@ -73,7 +77,7 @@ The initial troubleshooting backup remains in the original Codex task's `work/au
 
 ## Optional gentle bass
 
-After confirming the flat fix sounded good, the owner requested a small bass lift. This optional preset uses **+1.5 dB at 180 Hz, Q 0.7, with a -2 dB preamp** to leave headroom. It avoids the previous multi-band boosts. It may sound slightly quieter overall; bass is lifted relative to the rest of the spectrum.
+After confirming the flat fix sounded good, I wanted a little more bass. This optional preset uses **+1.5 dB at 180 Hz, Q 0.7, with a -2 dB preamp** to leave headroom. It avoids the previous multi-band boosts. It may sound slightly quieter overall; bass is lifted relative to the rest of the spectrum.
 
 ```sh
 ./gentle-bass.py                   # preview
@@ -85,6 +89,6 @@ Requires `busctl` and the active desktop session bus. Previous copies of the opt
 
 The smart filter targets the internal analog output; USB, HDMI and Bluetooth outputs are not targeted. The internal headphone jack shares that analog output, so disable this optional preset for unprocessed wired-headphone playback. Normal hardware speaker volume control remains enabled.
 
-Verified that Vivaldi audio passes through the filter to the internal output; final preference and distortion testing require listening. This optional preset is separate from the already user-confirmed base fix.
+Verified that Vivaldi audio passes through the filter to the internal output; final preference and distortion testing require listening. This optional preset is separate from the base fix above.
 
 Implementation references: [PipeWire parametric equalizer](https://docs.pipewire.org/page_module_parametric_equalizer.html) and [WirePlumber smart filters](https://pipewire.pages.freedesktop.org/wireplumber/policies/smart_filters.html).
