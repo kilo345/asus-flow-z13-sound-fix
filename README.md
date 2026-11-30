@@ -4,7 +4,7 @@ Reproduce the settings that fixed quiet speakers and distortion on a **2025 ASUS
 
 ## Why
 
-After installing Linux, the speakers on my Flow Z13 were very quiet, and turning them up made them distort. Other people with this laptop pointed at missing firmware and kernel patches, but my firmware was already loading fine. I tracked it down to audio settings instead, then wrote a script so I could re-apply the fix safely after updates, with a backup and a way to undo it.
+After installing Linux, the speakers on my Flow Z13 were very quiet, and turning them up made them distort. Other people with this laptop pointed at missing firmware and kernel patches, but my firmware was already loading fine. I used an AI coding assistant to track it down to audio settings instead, tested each change by listening, and had it write a script so I could re-apply the fix safely after updates, with a backup and a way to undo it.
 
 ## What worked
 
@@ -92,3 +92,7 @@ The smart filter targets the internal analog output; USB, HDMI and Bluetooth out
 Verified that Vivaldi audio passes through the filter to the internal output; final preference and distortion testing require listening. This optional preset is separate from the base fix above.
 
 Implementation references: [PipeWire parametric equalizer](https://docs.pipewire.org/page_module_parametric_equalizer.html) and [WirePlumber smart filters](https://pipewire.pages.freedesktop.org/wireplumber/policies/smart_filters.html).
+
+---
+
+Built with help from an AI coding assistant.
