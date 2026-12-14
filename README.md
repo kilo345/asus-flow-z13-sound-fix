@@ -1,4 +1,4 @@
-# Asus Flow z13 sound fix
+# ASUS ROG Flow Z13 sound fix
 
 Reproduce the settings that fixed quiet speakers and distortion on a **2025 ASUS ROG Flow Z13 GZ302EA, Ryzen AI Max+ 395**, running Omarchy. I confirmed good sound on September 23, 2026.
 
@@ -31,7 +31,7 @@ The EQ may be absent on a fresh installation; that is fine. Each run creates a s
 
 ## Firmware prerequisite and working versions
 
-Both Cirrus amplifiers already loaded the model-specific `10431fb3` firmware, with calibration and `Gain: 19`. We did not increase amplifier gain.
+Both Cirrus amplifiers already loaded the model-specific `10431fb3` firmware, with calibration and `Gain: 19`. I did not increase amplifier gain.
 
 | Component | Version at confirmation |
 | --- | --- |
@@ -56,7 +56,7 @@ pactl -f json list sinks
 wpctl status
 ```
 
-The internal sink should report `api.alsa.soft-mixer` as `false`. The old Native Parametric EQ should be absent. In the original session, we also verified that changing desktop volume changed the hardware speaker volume. Test a familiar song starting at 40%, then raise volume gradually. No reboot is required; settings persist.
+The internal sink should report `api.alsa.soft-mixer` as `false`. The old Native Parametric EQ should be absent. When I first applied the fix, I also verified that changing desktop volume changed the hardware speaker volume. Test a familiar song starting at 40%, then raise volume gradually. No reboot is required; settings persist.
 
 ## Undo
 
@@ -73,7 +73,7 @@ Personal audio state is deliberately not committed here.
 
 ## Background
 
-[Community firmware investigation](https://gist.github.com/sankao/5200b85af887b6b0fd45260d18c0241f). This laptop already had the firmware loading successfully; its improvement came from the settings above.
+[Community firmware investigation](https://gist.github.com/sankao/5200b85af887b6b0fd45260d18c0241f). My laptop already had the firmware loading successfully; the improvement came from the settings above.
 
 ## Optional gentle bass
 
